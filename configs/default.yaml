@@ -1,0 +1,34 @@
+# All pipeline knobs live here so eval runs can compare configurations.
+handbook:
+  url: https://www.dlsu.edu.ph/wp-content/uploads/pdf/osa/student-handbook.pdf
+  pdf_path: data/raw/student-handbook.pdf
+  chunks_path: data/processed/chunks.jsonl
+
+chunking:
+  max_chars: 1800        # split long sections into overlapping windows
+  overlap_chars: 200
+  min_chars: 80          # drop tiny fragments (page headers, etc.)
+
+embedding:
+  model: BAAI/bge-small-en-v1.5
+  query_prefix: "Represent this sentence for searching relevant passages: "
+
+vector_store:
+  persist_dir: chroma
+  collection: dlsu_handbook
+
+retrieval:
+  mode: hybrid           # vector | bm25 | hybrid
+  top_k_vector: 20
+  top_k_bm25: 20
+  rrf_k: 60
+  final_k: 5
+  rerank:
+    enabled: true
+    model: BAAI/bge-reranker-base
+    top_n: 20            # candidates passed to the reranker
+
+generation:
+  # base_url / api_key / model come from env (LLM_BASE_URL, LLM_API_KEY, LLM_MODEL)
+  temperature: 0.0
+  max_tokens: 512

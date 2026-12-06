@@ -1,0 +1,10 @@
+{"id": "q001", "question": "How many absences are allowed before a student fails a course?", "ground_truth": "TODO: copy the exact rule from the handbook", "section_id": "TODO", "category": "academics", "answerable": true}
+{"id": "q002", "question": "What is the procedure for filing a leave of absence?", "ground_truth": "TODO", "section_id": "TODO", "category": "academics", "answerable": true}
+{"id": "q003", "question": "What is the minimum cumulative GPA to stay in good academic standing?", "ground_truth": "TODO", "section_id": "TODO", "category": "academics", "answerable": true}
+{"id": "q004", "question": "What happens if a student is caught cheating during an exam?", "ground_truth": "TODO", "section_id": "TODO", "category": "discipline", "answerable": true}
+{"id": "q005", "question": "Is wearing an ID required inside campus?", "ground_truth": "TODO", "section_id": "TODO", "category": "conduct", "answerable": true}
+{"id": "q006", "question": "What are the requirements to graduate with honors?", "ground_truth": "TODO", "section_id": "TODO", "category": "academics", "answerable": true}
+{"id": "q007", "question": "How do I appeal a disciplinary decision?", "ground_truth": "TODO", "section_id": "TODO", "category": "discipline", "answerable": true}
+{"id": "q008", "question": "Can student organizations hold events off campus?", "ground_truth": "TODO", "section_id": "TODO", "category": "student-life", "answerable": true}
+{"id": "q009", "question": "What is the cafeteria menu for Friday?", "ground_truth": "I couldn't find this in the DLSU student handbook.", "section_id": null, "category": "out-of-scope", "answerable": false}
+{"id": "q010", "question": "Who won the UAAP basketball championship last year?", "ground_truth": "I couldn't find this in the DLSU student handbook.", "section_id": null, "category": "out-of-scope", "answerable": false}
