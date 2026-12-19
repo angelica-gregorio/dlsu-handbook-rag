@@ -2,14 +2,29 @@
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from handbook_rag.config import ROOT
 from handbook_rag.pipeline import RAGPipeline
 
 app = FastAPI(title="DLSU Handbook Assistant", version="0.1.0")
+
+# Browser front ends (e.g. Animo Planner) call /ask directly, so allow their origins.
+# Comma-separated list; defaults cover local Vite dev and preview servers.
+load_dotenv(ROOT / ".env")
+_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:4173")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[o.strip() for o in _origins.split(",") if o.strip()],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 
 @lru_cache

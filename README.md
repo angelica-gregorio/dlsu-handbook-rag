@@ -87,6 +87,7 @@ make index                    # embed into Chroma
 make ask Q="How many absences are allowed before I fail a course?"
 make app                      # Streamlit demo at http://localhost:8501
 make api                      # FastAPI at http://localhost:8000/docs
+# Set CORS_ORIGINS in .env so browser apps such as Animo Planner can call /ask
 make eval                     # retrieval metrics across configs
 ```
 
